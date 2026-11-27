@@ -7,11 +7,12 @@ import AppText from '@common/app-text/app-text'
 import MenuButton from '@common/menu-button/menu-button'
 import Stack from '@common/stack/stack'
 import UserImage from '@components/user-image/user-image'
-import { useUser } from '@hooks/redux'
 import { GREETING_HOUR, HOME_DATE_FORMAT } from '../home-screen.constants'
 import styles from './greeting-header.styles'
 
 type GreetingHeaderProps = {
+  displayName?: string
+  photoUrl?: string
   onProfilePress: () => void
 }
 
@@ -21,9 +22,8 @@ function getGreetingKey(hour: number) {
   return 'home:greeting.evening' as const
 }
 
-export default memo(function GreetingHeader({ onProfilePress }: GreetingHeaderProps) {
+export default memo(function GreetingHeader({ displayName, photoUrl, onProfilePress }: GreetingHeaderProps) {
   const { t, i18n } = useTranslation('home')
-  const { user } = useUser()
   const now = new Date()
   const date = now.toLocaleDateString(i18n.language, HOME_DATE_FORMAT)
 
@@ -33,16 +33,16 @@ export default memo(function GreetingHeader({ onProfilePress }: GreetingHeaderPr
         testID='home.profile'
         onPress={onProfilePress}
         accessibilityRole='button'
-        accessibilityLabel={user?.displayName}
+        accessibilityLabel={displayName}
       >
-        <UserImage name={user?.displayName ?? ''} photoUrl={user?.photoURL ?? undefined} />
+        <UserImage name={displayName ?? ''} photoUrl={photoUrl} />
       </TouchableOpacity>
       <View style={styles.greeting}>
         <AppText variant='body' tone='secondary'>
           {t(getGreetingKey(now.getHours()))},
         </AppText>
         <AppText variant='title' style={styles.name}>
-          {user?.displayName}
+          {displayName}
         </AppText>
         <AppText variant='caption' tone='secondary'>
           {date}

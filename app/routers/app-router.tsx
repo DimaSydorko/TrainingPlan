@@ -1,14 +1,14 @@
 import * as React from 'react'
-import { ComponentType, useEffect } from 'react'
+import { ComponentType } from 'react'
 import { createDrawerNavigator } from '@react-navigation/drawer'
 import { getFocusedRouteNameFromRoute, RouteProp } from '@react-navigation/native'
 import { Icon, IconName } from '@common/icon/icon'
 
-import { useAppDispatch } from '@hooks/redux'
 import { useAppTheme } from '@theme/use-app-theme'
 import { useIsOnline } from '@stores/network/use-network-store'
-import { workoutAC } from '@store/workout-reducer/workout-ac'
-import { plansAC } from '@store/plans-reducer/plans-ac'
+import { useSessionStore } from '@stores/session/use-session-store'
+import useProfile from '@services/profiles/use-profile'
+import useLegacyImport from '@services/legacy-import/use-legacy-import'
 import NotificationHandler from '@components/notification-handler/notification-handler'
 import { icon } from '@theme/icons'
 import { DRAWER_ROUTE, ScreenName } from '@utils/constants'
@@ -76,17 +76,19 @@ const drawerItems: DrawerItemConfig[] = [
 ]
 
 export default function AppRouter() {
-  const dispatch = useAppDispatch()
   const { colors } = useAppTheme()
   const isOnline = useIsOnline()
+  const userId = useSessionStore(state => state.userId)
+  const sessionEmail = useSessionStore(state => state.email)
+  const profile = useProfile(userId)
 
-  useEffect(() => {
-    if (isOnline) {
-      dispatch(workoutAC.getWorkouts())
-      dispatch(plansAC.getPlans())
-      dispatch(workoutAC.getExerciseImages())
-    }
-  }, [isOnline])
+  useLegacyImport({
+    userId,
+    sessionEmail,
+    isProfileLoaded: profile.isSuccess,
+    legacyImportedAt: profile.data?.legacyImportedAt,
+    isOnline,
+  })
 
   return (
     <>
