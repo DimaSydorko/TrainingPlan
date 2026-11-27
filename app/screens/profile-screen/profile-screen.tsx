@@ -9,7 +9,7 @@ import useProfile from '@services/profiles/use-profile'
 import useSignOut from '@services/auth/use-sign-out'
 import UserImage from '@components/user-image/user-image'
 import { ProfileNavigation } from '@utils/types'
-import { ScreenName } from '@utils/constants'
+import { DRAWER_ROUTE } from '@utils/constants'
 import { AppModal, IconButton } from '@common'
 import Stack from '@common/stack/stack'
 import Screen from '@common/screen/screen'
@@ -53,7 +53,7 @@ export default memo(function ProfileScreen() {
         <IconButton
           iconName={icon.settings}
           testID='profile.settings'
-          onPress={() => navigation.navigate(ScreenName.Settings)}
+          onPress={() => navigation.navigate(DRAWER_ROUTE.Settings)}
           color={colors.textSecondary}
           size={36}
           style={styles.settingsButton}

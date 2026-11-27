@@ -4,6 +4,7 @@ import { TouchableOpacity, View } from 'react-native'
 import { useTranslation } from 'react-i18next'
 
 import AppText from '@common/app-text/app-text'
+import MenuButton from '@common/menu-button/menu-button'
 import Stack from '@common/stack/stack'
 import UserImage from '@components/user-image/user-image'
 import { GREETING_HOUR, HOME_DATE_FORMAT } from '../home-screen.constants'
@@ -27,8 +28,16 @@ export default memo(function GreetingHeader({ displayName, photoUrl, onProfilePr
   const date = now.toLocaleDateString(i18n.language, HOME_DATE_FORMAT)
 
   return (
-    <Stack preset='spaceBetween' style={styles.container}>
-      <View>
+    <Stack preset='spaceBetween' gap='md' style={styles.container}>
+      <TouchableOpacity
+        testID='home.profile'
+        onPress={onProfilePress}
+        accessibilityRole='button'
+        accessibilityLabel={displayName}
+      >
+        <UserImage name={displayName ?? ''} photoUrl={photoUrl} />
+      </TouchableOpacity>
+      <View style={styles.greeting}>
         <AppText variant='body' tone='secondary'>
           {t(getGreetingKey(now.getHours()))},
         </AppText>
@@ -39,9 +48,7 @@ export default memo(function GreetingHeader({ displayName, photoUrl, onProfilePr
           {date}
         </AppText>
       </View>
-      <TouchableOpacity testID='home.profile' onPress={onProfilePress}>
-        <UserImage name={displayName ?? ''} photoUrl={photoUrl} />
-      </TouchableOpacity>
+      <MenuButton />
     </Stack>
   )
 })
